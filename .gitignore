@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# BCI Raw & Cached Data (large datasets)
+bci/data/raw/
+bci/data/cache/
+bci/data/*.zip
+*.edf
+*.vhdr
+*.vmrk
+*.eeg
+*.set
+*.fdt
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Database / SQLite test artifacts
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

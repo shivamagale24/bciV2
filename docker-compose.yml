@@ -1,0 +1,64 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: neurocare_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-neurocare_bci}
+      MYSQL_USER: ${MYSQL_USER:-neurocare_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-neurocare_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-neurocare_root_pass}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-neurocare_root_pass}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: neurocare_backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-change-in-production-32chars}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-480}
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-neurocare_user}:${MYSQL_PASSWORD:-neurocare_pass}@mysql:3306/${MYSQL_DATABASE:-neurocare_bci}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173}
+      BCI_MODEL_PATH: /app/bci/models/best_model.joblib
+      BCI_DATA_DIR: /app/bci/data/raw
+      BCI_CACHE_DIR: /app/bci/data/cache
+      BCI_CONFIG_PATH: /app/bci/configs/default.yaml
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./bci/data:/app/bci/data
+      - ./bci/models:/app/bci/models
+      - ./bci/reports:/app/bci/reports
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    container_name: neurocare_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  mysql_data:
