@@ -1,0 +1,42 @@
+dataset:
+  name: "nemar-nm000141"
+  version: "v1.0.2"
+  raw_dir: "bci/data/raw"
+  cache_dir: "bci/data/cache"
+  max_subjects: 5
+  # "3class" (left_tap, right_tap, rest) or "2class" (left_tap, right_tap)
+  task_mode: "3class"
+
+preprocessing:
+  bandpass_low_hz: 8.0
+  bandpass_high_hz: 30.0
+  filter_method: "fir"
+  notch_freq_hz: 50.0
+  apply_notch: false
+  resample_hz: 256.0
+  tmin_sec: -1.0
+  tmax_sec: 0.5
+  baseline: null
+  # Peak-to-peak rejection threshold in Volts (e.g., 150e-6 = 150 uV). Null disables or auto-adapts if all rejected.
+  reject_peak_to_peak_v: 150.0e-6
+  run_ica: false
+
+features:
+  include_time_stats: true
+  include_band_power: true
+  include_csp: false
+  csp_n_components: 4
+  welch_nperseg: 256
+  bands:
+    delta: [0.5, 4.0]
+    theta: [4.0, 8.0]
+    alpha_mu: [8.0, 13.0]
+    beta: [13.0, 30.0]
+    gamma: [30.0, 45.0]
+
+training:
+  random_state: 42
+  n_splits_group: 5
+  n_splits_within: 5
+  models_dir: "bci/models"
+  reports_dir: "bci/reports"

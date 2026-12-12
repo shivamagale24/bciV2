@@ -1,0 +1,123 @@
+{
+  "dataset_root": "bci\\data\\raw",
+  "n_recordings": 5,
+  "subjects": [
+    "sub-1",
+    "sub-2",
+    "sub-3",
+    "sub-4",
+    "sub-5"
+  ],
+  "sampling_frequencies_hz": [
+    1024.0
+  ],
+  "channel_count": 19,
+  "channel_names": [
+    "Fp1",
+    "Fp2",
+    "F7",
+    "F3",
+    "Fz",
+    "F4",
+    "F8",
+    "T7",
+    "C3",
+    "Cz",
+    "C4",
+    "T8",
+    "P7",
+    "P3",
+    "Pz",
+    "P4",
+    "P8",
+    "O1",
+    "O2"
+  ],
+  "total_class_counts": {
+    "right_tap": 195,
+    "rest": 195,
+    "left_tap": 195
+  },
+  "recordings": [
+    {
+      "dataset_id": "sub-1_run-0",
+      "subject": "sub-1",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-2_run-0",
+      "subject": "sub-2",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 641.0,
+      "n_events": 105,
+      "class_counts": {
+        "right_tap": 35,
+        "rest": 35,
+        "left_tap": 35
+      }
+    },
+    {
+      "dataset_id": "sub-3_run-0",
+      "subject": "sub-3",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-4_run-0",
+      "subject": "sub-4",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-5_run-0",
+      "subject": "sub-5",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    }
+  ]
+}
