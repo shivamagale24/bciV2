@@ -3,7 +3,7 @@
 This document records engineering choices made where `Stage_I_Report.pdf` or specifications left implementation details open.
 
 ## 1. Repository Layout
-- The monorepo folders (`backend/`, `bci/`, `frontend/`, `docs/`, `docker-compose.yml`, `.env.example`, `.gitignore`, `Makefile`, `README.md`) are placed directly at the workspace root (`NeuroCare-BCI/`).
+- The monorepo folders (`backend/`, `bci/`, `frontend/`, `docs/`, `.env.example`, `.gitignore`, `Makefile`, `README.md`) are placed directly at the workspace root (`NeuroCare-BCI/`).
 
 ## 2. Database Schema & Constraints
 - **Users Table**: Added `users(user_id, username, password_hash, role, created_at)` with `role` constrained to `admin | staff | technical_operator` to implement the SRS User Classes (Section 3.4) and RBAC requirements.
@@ -12,7 +12,7 @@ This document records engineering choices made where `Stage_I_Report.pdf` or spe
 - **ICU Beds Table**: `bed_number` is unique; `status` is constrained to `available | occupied | maintenance`; `patient_id` is nullable FK (`ON DELETE SET NULL`). Assigning a patient automatically sets status to `occupied` unless explicitly overridden, and marking a bed `available` clears `patient_id`.
 - **Billing Table**: `amount` uses `DECIMAL(10, 2)` (> 0), `payment_status` uses `pending | paid | cancelled`, linked to `patients.patient_id`.
 - **BCI Results Table**: `bci_results(result_id, dataset_id, predicted_label, confidence, processed_by, created_at)` stores `processed_by` as a foreign key to `users.user_id` (nullable for automated/system runs) and returns both `processed_by` and `processed_by_username` in API responses.
-- **SQLite in Sandbox Tests**: Fast unit/integration tests use an isolated SQLite test database via dependency override when MySQL 8 is not running locally, while production/Docker Compose and Alembic migrations target MySQL 8 (`mysql+pymysql`).
+- **SQLite Fallback & Test DB**: Local development defaults to `sqlite:///./neurocare.db` when a local MySQL 8 server is not configured (configurable via `DATABASE_URL` in `.env`), and unit/integration tests use an isolated in-memory SQLite database. Alembic migrations and SQLAlchemy models target both MySQL 8 (`mysql+pymysql`) and SQLite.
 
 ## 3. RBAC Policy
 - `admin`: User management (`POST /auth/register`, `GET /users`), system health/info, and dashboard summary (`GET /dashboard/summary`).

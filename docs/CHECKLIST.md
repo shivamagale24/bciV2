@@ -11,7 +11,7 @@ Based on Appendix E of `Stage_I_Report.pdf`. Items are ticked only when implemen
 - [x] Machine learning model trained. *(5 scikit-learn pipelines trained and saved in `bci/models/best_model.joblib` via `bci/src/train.py`.)*
 - [x] Evaluation metrics recorded. *(Real GroupKFold cross-subject and 5-fold within-subject metrics + plots saved in `bci/reports/metrics.json` and `docs/MODEL_REPORT.md`.)*
 - [x] FastAPI backend implemented. *(All CRUD, auth/RBAC, dashboard, health, and `/bci/process` endpoints in `backend/app/`.)*
-- [ ] MySQL database configured. *(MySQL 8 schema, Alembic migrations, `docker-compose.yml`, and seed script are implemented, but live MySQL/Docker execution could not be verified directly in this sandbox because no Docker daemon or local MySQL server is running; verified locally against SQLite.)*
+- [ ] MySQL database configured. *(MySQL 8 schema, Alembic migrations, and seed script are implemented for `mysql+pymysql`, with a SQLite fallback in `.env.example`; live MySQL execution was not verified in this environment because no local MySQL server is running—verified locally against SQLite.)*
 - [x] React dashboard implemented. *(Login, Dashboard, Patients, Appointments, ICU Beds, Billing, BCI Processing, and Admin Users pages in `frontend/src/` with Vite production build passing.)*
 - [x] Patient module tested. *(TC01, TC02, TC10 passing.)*
 - [x] Appointment module tested. *(TC03, TC04 passing.)*

@@ -8,7 +8,7 @@
 | **FastAPI Backend** | `pytest backend/tests -v --cov=backend/app --cov-report=term-missing` | **9 passed** | **92%** total across `backend/app` (769 statements, 63 missed) |
 | **React Frontend** | `npm test -- --run` (Vitest + React Testing Library) | **3 passed** | Functional UI, form validation, auth, and BCI workflow verified |
 
-*Note: Backend integration tests run against an isolated in-memory SQLite database via FastAPI `dependency_overrides[get_db]`, as a live MySQL server is not running in this local sandbox. Production and Docker Compose configurations target MySQL 8 via `mysql+pymysql` and Alembic.*
+*Note: Backend integration tests run against an isolated in-memory SQLite database via FastAPI `dependency_overrides[get_db]`. Local development defaults to `sqlite:///./neurocare.db` and supports local MySQL 8 via `mysql+pymysql` and Alembic.*
 
 ## Stage-I Report Test Cases (TC01–TC10)
 

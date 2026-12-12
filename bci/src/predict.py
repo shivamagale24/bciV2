@@ -94,6 +94,13 @@ def _predict_from_preprocessed(
     }
 
 
+def _resolve_repo_path(path_val: str | Path) -> Path:
+    p = Path(path_val)
+    if not p.is_absolute() and not p.exists():
+        return (Path(__file__).resolve().parents[2] / p).resolve()
+    return p.resolve()
+
+
 def predict(
     dataset_id: str,
     raw_dir: str | Path = "bci/data/raw",
@@ -102,15 +109,20 @@ def predict(
     config_path: str | Path = "bci/configs/default.yaml",
 ) -> dict[str, Any]:
     """Run offline EEG classification for a subject/run identifier such as 'sub-1_run-0'."""
-    artifact = load_model_artifact(str(Path(model_path).resolve()))
-    config = artifact.get("config") or load_bci_config(config_path)
+    resolved_model = _resolve_repo_path(model_path)
+    resolved_raw = _resolve_repo_path(raw_dir)
+    resolved_cache = _resolve_repo_path(cache_dir)
+    resolved_cfg = _resolve_repo_path(config_path)
+
+    artifact = load_model_artifact(str(resolved_model))
+    config = artifact.get("config") or load_bci_config(resolved_cfg)
     task_mode = artifact.get("task_mode", config.get("dataset", {}).get("task_mode", "3class"))
 
-    bids_path, canonical_id, epoch_idx = resolve_bids_path(dataset_id, raw_dir)
-    prep = load_cached_preprocessed(canonical_id, config=config, cache_dir=cache_dir)
+    bids_path, canonical_id, epoch_idx = resolve_bids_path(dataset_id, resolved_raw)
+    prep = load_cached_preprocessed(canonical_id, config=config, cache_dir=resolved_cache)
     if prep is None:
         recording = load_bids_recording(bids_path, task_mode=task_mode, epoch_index=epoch_idx)
-        prep = preprocess_recording(recording, config=config, cache_dir=cache_dir, use_cache=True)
+        prep = preprocess_recording(recording, config=config, cache_dir=resolved_cache, use_cache=True)
     return _predict_from_preprocessed(prep, artifact, epoch_index=epoch_idx)
 
 

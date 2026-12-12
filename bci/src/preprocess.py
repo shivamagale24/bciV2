@@ -38,6 +38,8 @@ class PreprocessedData:
 
 def load_bci_config(config_path: str | Path = "bci/configs/default.yaml") -> dict[str, Any]:
     path = Path(config_path)
+    if not path.is_absolute() and not path.exists():
+        path = Path(__file__).resolve().parents[2] / path
     if not path.exists():
         raise FileNotFoundError(f"BCI config not found: {path}")
     with path.open("r", encoding="utf-8") as fh:

@@ -42,55 +42,86 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed layer descriptions
 - **Backend**: FastAPI, SQLAlchemy (`2.0.36`), Alembic, Pydantic v2, Uvicorn, python-jose (JWT), passlib + bcrypt
 - **Database**: MySQL 8 (SQLite supported for fast local sandbox tests)
 - **Frontend**: React 18 (Vite), React Router, Axios, Tailwind CSS
-- **Testing & DevOps**: pytest + pytest-cov, Vitest + React Testing Library, Docker & Docker Compose, Git
+- **Testing & DevOps**: pytest + pytest-cov, Vitest + React Testing Library, Git
 
 ## Prerequisites
 
 - Python 3.11+ (tested on Python 3.12.10)
 - Node.js 18+ and npm
-- Docker & Docker Compose (for full containerized MySQL 8 + Backend + Frontend stack)
+- MySQL 8 (optional; SQLite fallback `sqlite:///./neurocare.db` is enabled by default in `.env.example`)
 
-## Quick Start
+## Quick Start (Local Development)
 
-### 1. Configure Environment
+### 1. Create Virtual Environment & Install Requirements
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r bci/requirements.txt -r backend/requirements.txt
+cd frontend && npm install && cd ..
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r bci/requirements.txt -r backend/requirements.txt
+cd frontend && npm install && cd ..
+```
+
+### 2. Configure Environment
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
 ```bash
 cp .env.example .env
-# Edit .env and set strong values for JWT_SECRET_KEY and MYSQL_PASSWORD
 ```
+*(Edit `.env` to set `JWT_SECRET_KEY`, and optionally uncomment the `mysql+pymysql://...` `DATABASE_URL` if using a local MySQL 8 server instead of the default SQLite fallback.)*
 
-### 2. Download Dataset & Train BCI Model
+### 3. Download Dataset & Train BCI Model
 ```bash
-# Create Python virtual environment and install dependencies (or `make setup`)
-python -m venv .venv
-# Activate venv, then:
-pip install -r bci/requirements.txt -r backend/requirements.txt
-
-# Download first 5 subjects of NEMAR nm000141 automatically
-make data
+# Download first 5 subjects of NEMAR nm000141 automatically (use --all for all 14 subjects)
+python bci/scripts/download_data.py --max-subjects 5
 
 # Train 5 classifiers, evaluate, and save best_model.joblib + plots
-make train
+python -m bci.src.train --config bci/configs/default.yaml
+python -m bci.src.evaluate --config bci/configs/default.yaml
 ```
-*(Pass `--all` to `bci/scripts/download_data.py` or run `make data-all` to download all 14 subjects.)*
 
-### 3. Run with Docker Compose (MySQL 8 + Backend + Frontend)
-```bash
-docker-compose up --build
+### 4. Run Database Migrations & Seed Dummy Data
+
+**Windows (PowerShell):**
+```powershell
+Push-Location backend; ..\.venv\Scripts\python.exe -m alembic upgrade head; Pop-Location
+.\.venv\Scripts\python.exe -m backend.app.db.seed
 ```
+
+**macOS / Linux:**
+```bash
+(cd backend && alembic upgrade head)
+python -m backend.app.db.seed
+```
+
+### 5. Start Backend & Frontend
+
+**Terminal 1 — FastAPI Backend (port 8000):**
+```bash
+uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+**Terminal 2 — React Frontend (port 5173):**
+```bash
+cd frontend && npm run dev
+```
+
 - Frontend Dashboard: `http://localhost:5173`
 - Backend API & Swagger Docs: `http://localhost:8000/docs`
-
-### 4. Local Development (Without Docker)
-```bash
-# Run Alembic migrations & seed dummy demo records
-make seed
-
-# Terminal 1: Start FastAPI backend
-make backend
-
-# Terminal 2: Start React frontend
-cd frontend && npm install && npm run dev
-```
+- Health Check: `http://localhost:8000/health`
 
 ## Default Demo Logins (Dummy Academic Data Only)
 

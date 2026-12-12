@@ -11,10 +11,13 @@ make data
 # 2. Train & evaluate BCI classifiers (generates bci/models/best_model.joblib + reports)
 make train
 
-# 3. Start full stack (MySQL 8 + FastAPI backend + React frontend)
-docker-compose up --build
+# 3. Run migrations and seed dummy data
+make seed
+
+# 4. Start FastAPI backend (port 8000) and React frontend (port 5173)
+make backend
+make frontend
 ```
-*(Or run locally without Docker: `make seed`, `make backend`, `make frontend`.)*
 
 Open the web UI at `http://localhost:5173` and Swagger API docs at `http://localhost:8000/docs`.
 

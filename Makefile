@@ -1,4 +1,4 @@
-.PHONY: help setup data train evaluate backend frontend test test-bci test-backend test-frontend up down seed clean
+.PHONY: help setup data data-all train evaluate backend frontend test test-bci test-backend test-frontend seed
 
 PYTHON ?= python
 VENV_PYTHON := $(if $(wildcard .venv/Scripts/python.exe),.venv/Scripts/python.exe,$(if $(wildcard .venv/bin/python),.venv/bin/python,$(PYTHON)))
@@ -13,8 +13,6 @@ help:
 	@echo "  make backend       - Start FastAPI backend locally on port 8000"
 	@echo "  make frontend      - Start React frontend dev server on port 5173"
 	@echo "  make test          - Run all BCI, backend, and frontend tests"
-	@echo "  make up            - Start MySQL, backend, and frontend with docker-compose"
-	@echo "  make down          - Stop docker-compose services"
 
 setup:
 	$(VENV_PYTHON) -m pip install -r bci/requirements.txt -r backend/requirements.txt
@@ -50,9 +48,3 @@ test-frontend:
 	cd frontend && npm test -- --run
 
 test: test-bci test-backend test-frontend
-
-up:
-	docker-compose up --build
-
-down:
-	docker-compose down
