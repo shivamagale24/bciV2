@@ -5,19 +5,21 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+env/
 .pytest_cache/
 .coverage
 htmlcov/
 
 # Environment & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # BCI Raw & Cached Data (large datasets)
 bci/data/raw/
 bci/data/cache/
 bci/data/*.zip
+*.bdf
 *.edf
 *.vhdr
 *.vmrk
@@ -26,7 +28,9 @@ bci/data/*.zip
 *.fdt
 
 # Node / Frontend
+node_modules/
 frontend/node_modules/
+dist/
 frontend/dist/
 frontend/.vite/
 
@@ -35,7 +39,12 @@ frontend/.vite/
 *.sqlite
 *.sqlite3
 
-# Logs & OS
+# IDE, Temp & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
 *.log
 .DS_Store
 Thumbs.db
