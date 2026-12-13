@@ -5,8 +5,8 @@ This script walks through every role and module end-to-end.
 ## 1. Prerequisites & Startup
 
 ```bash
-# 1. Download offline EEG dataset (NEMAR nm000141, first 5 subjects)
-make data
+# 1. Place NEMAR nm000141 (v1.0.2) BIDS files in bci/data/raw/
+#    (https://data.nemar.org/nm000141/v1.0.2.zip)
 
 # 2. Train & evaluate BCI classifiers (generates bci/models/best_model.joblib + reports)
 make train

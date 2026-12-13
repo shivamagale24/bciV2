@@ -4,7 +4,7 @@ Based on Appendix E of `Stage_I_Report.pdf`. Items are ticked only when implemen
 
 - [x] Requirements finalized. *(Reviewed `Stage_I_Report.pdf` SRS, DB, API, security, and test cases; assumptions documented in `docs/ASSUMPTIONS.md`.)*
 - [x] Literature survey completed. *(Documented in `Stage_I_Report.pdf` Chapter 2.)*
-- [x] Dataset source verified. *(NEMAR `nm000141` `v1.0.2` downloaded automatically via `bci/scripts/download_data.py`.)*
+- [x] Dataset source verified. *(NEMAR `nm000141` `v1.0.2` BIDS files verified inside `bci/data/raw/`.)*
 - [x] Dataset metadata documented. *(Verified from actual BIDS `eeg.json`, `channels.tsv`, `events.tsv`, and `participants.tsv` in `bci/DATASET.md`.)*
 - [x] EEG preprocessing implemented. *(Band-pass 8–30 Hz, 256 Hz resampling, epoching `[-1.0, +0.5] s`, 150 µV artifact rejection, and caching in `bci/src/preprocess.py`.)*
 - [x] Feature extraction implemented. *(171 named features: mean, std, variance, RMS, and 5-band Welch PSD in `bci/src/features.py`.)*

@@ -113,7 +113,7 @@ def load_dataset_features(config: dict[str, Any]) -> tuple[np.ndarray, np.ndarra
 
     bids_paths = discover_bids_recordings(raw_dir)
     if not bids_paths:
-        raise RuntimeError(f"No BIDS EEG files found in {raw_dir}. Run `make data` first.")
+        raise RuntimeError(f"No BIDS EEG files found in {raw_dir}. Place NEMAR nm000141 files in {raw_dir} first.")
 
     X_list: list[np.ndarray] = []
     y_list: list[np.ndarray] = []

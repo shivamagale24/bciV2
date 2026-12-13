@@ -22,7 +22,7 @@ All values below were programmatically verified from `bci/data/raw/dataset_descr
 
 - **Format**: BIDS v1.9.0 (`BioSemi .bdf` EEG files)
 - **Subjects in Full Dataset**: 14 (`sub-1` through `sub-14`, healthy naive participants, mean age 26.0)
-- **Subjects Downloaded & Used**: All 14 subjects (`sub-1` through `sub-14`) via `make data` / `bci/scripts/download_data.py --all`.
+- **Subjects Used**: All 14 subjects (`sub-1` through `sub-14`) stored in `bci/data/raw/` (manual download from https://data.nemar.org/nm000141/v1.0.2.zip).
 - **Sampling Frequency**: `1024.0 Hz` (resampled to `256.0 Hz` during preprocessing)
 - **Channels**: `19` EEG channels (10-20 placement scheme):
   `Fp1, Fp2, F7, F3, Fz, F4, F8, T7, C3, Cz, C4, T8, P7, P3, Pz, P4, P8, O1, O2`

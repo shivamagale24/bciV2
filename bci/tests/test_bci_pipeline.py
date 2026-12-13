@@ -4,7 +4,6 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from bci.scripts.download_data import parse_manifest_entries, select_subjects
 from bci.src.features import extract_features
 from bci.src.loader import (
     UnsupportedEEGInputError,
@@ -16,34 +15,6 @@ from bci.src.loader import (
 )
 from bci.src.predict import predict
 from bci.src.preprocess import bandpass_scipy_sos, load_bci_config, preprocess_recording
-
-
-def test_download_helpers_select_subjects():
-    paths = [
-        "dataset_description.json",
-        "sourcedata/Participant1.mat",
-        "derivatives/report.html",
-        "sub-10/ses-0/eeg/sub-10_eeg.bdf",
-        "sub-2/ses-0/eeg/sub-2_eeg.bdf",
-        "sub-1/ses-0/eeg/sub-1_eeg.bdf",
-    ]
-    selected, subjects = select_subjects(paths, max_subjects=2, include_sourcedata=False)
-    assert subjects == ["sub-1", "sub-2"]
-    assert "dataset_description.json" in selected
-    assert "sub-1/ses-0/eeg/sub-1_eeg.bdf" in selected
-    assert "sub-2/ses-0/eeg/sub-2_eeg.bdf" in selected
-    assert "sub-10/ses-0/eeg/sub-10_eeg.bdf" not in selected
-    assert "sourcedata/Participant1.mat" not in selected
-
-
-def test_parse_manifest_entries():
-    payload = [
-        {"path": "sub-1/ses-0/eeg/sub-1_eeg.bdf", "size": 1234, "bytes_url": "https://example.org/sub-1.bdf"}
-    ]
-    entries = parse_manifest_entries(payload)
-    assert len(entries) == 1
-    assert entries[0]["rel_path"] == "sub-1/ses-0/eeg/sub-1_eeg.bdf"
-    assert entries[0]["size"] == 1234
 
 
 def test_tc07_load_supported_bids_and_bdf_file():

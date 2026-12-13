@@ -18,7 +18,7 @@
   - Visual ICU bed occupancy grid and patient assignment
   - Patient billing and payment status tracking
 - **Offline BCI Processing**:
-  - Automated BIDS dataset download (`make data`)
+  - Offline BIDS dataset loading (`sub-1`–`sub-14` in `bci/data/raw/`)
   - Cached preprocessing for responsive API inference (`POST /bci/process`)
   - Cross-subject (`GroupKFold`) and within-subject (`StratifiedKFold`) evaluation reports and plots
 - **Security & Validation**:
@@ -83,11 +83,9 @@ cp .env.example .env
 ```
 *(Edit `.env` to set `JWT_SECRET_KEY`, and optionally uncomment the `mysql+pymysql://...` `DATABASE_URL` if using a local MySQL 8 server instead of the default SQLite fallback.)*
 
-### 3. Download Dataset & Train BCI Model
+### 3. Prepare Dataset & Train BCI Model
+Download the NEMAR `nm000141` (`v1.0.2`) archive from https://data.nemar.org/nm000141/v1.0.2.zip and extract it into `bci/data/raw/` (so `sub-1` through `sub-14` and `dataset_description.json` sit inside `bci/data/raw/`), then train:
 ```bash
-# Download all 14 subjects of NEMAR nm000141 automatically
-python bci/scripts/download_data.py --all
-
 # Train 5 classifiers, evaluate, and save best_model.joblib + plots
 python -m bci.src.train --config bci/configs/default.yaml
 python -m bci.src.evaluate --config bci/configs/default.yaml

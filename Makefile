@@ -1,4 +1,4 @@
-.PHONY: help setup data data-all train evaluate backend frontend test test-bci test-backend test-frontend seed
+.PHONY: help setup train evaluate backend frontend test test-bci test-backend test-frontend seed
 
 PYTHON ?= python
 VENV_PYTHON := $(if $(wildcard .venv/Scripts/python.exe),.venv/Scripts/python.exe,$(if $(wildcard .venv/bin/python),.venv/bin/python,$(PYTHON)))
@@ -6,8 +6,6 @@ VENV_PYTHON := $(if $(wildcard .venv/Scripts/python.exe),.venv/Scripts/python.ex
 help:
 	@echo "NeuroCare-BCI Makefile targets:"
 	@echo "  make setup         - Install Python and Node dependencies"
-	@echo "  make data          - Download NEMAR nm000141 dataset (default: 5 subjects)"
-	@echo "  make data-all      - Download all 14 subjects of NEMAR nm000141"
 	@echo "  make train         - Preprocess EEG data, train & evaluate classifiers"
 	@echo "  make seed          - Run Alembic migrations and seed dummy database records"
 	@echo "  make backend       - Start FastAPI backend locally on port 8000"
@@ -17,12 +15,6 @@ help:
 setup:
 	$(VENV_PYTHON) -m pip install -r bci/requirements.txt -r backend/requirements.txt
 	cd frontend && npm install
-
-data:
-	$(VENV_PYTHON) bci/scripts/download_data.py --all
-
-data-all:
-	$(VENV_PYTHON) bci/scripts/download_data.py --all
 
 train:
 	$(VENV_PYTHON) -m bci.src.train --config bci/configs/default.yaml

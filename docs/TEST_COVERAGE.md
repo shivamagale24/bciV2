@@ -4,7 +4,7 @@
 
 | Component | Command | Result | Coverage |
 |---|---|---|---|
-| **BCI Pipeline** | `pytest bci/tests -v --cov=bci/src --cov-report=term-missing` | **6 passed** | **42%** total (`features.py`: 93%, `loader.py`: 67%, `predict.py`: 67%, `preprocess.py`: 53%; `train.py`/`evaluate.py` exercised directly via CLI) |
+| **BCI Pipeline** | `pytest bci/tests -v --cov=bci/src --cov-report=term-missing` | **4 passed** | Covers TC07, TC08, SciPy bandpass, feature extraction, and `predict()` |
 | **FastAPI Backend** | `pytest backend/tests -v --cov=backend/app --cov-report=term-missing` | **9 passed** | **92%** total across `backend/app` (769 statements, 63 missed) |
 | **React Frontend** | `npm test -- --run` (Vitest + React Testing Library) | **3 passed** | Functional UI, form validation, auth, and BCI workflow verified |
 
