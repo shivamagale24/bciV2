@@ -19,7 +19,7 @@ setup:
 	cd frontend && npm install
 
 data:
-	$(VENV_PYTHON) bci/scripts/download_data.py --max-subjects 5
+	$(VENV_PYTHON) bci/scripts/download_data.py --all
 
 data-all:
 	$(VENV_PYTHON) bci/scripts/download_data.py --all

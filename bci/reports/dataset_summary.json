@@ -1,12 +1,21 @@
 {
   "dataset_root": "bci\\data\\raw",
-  "n_recordings": 5,
+  "n_recordings": 14,
   "subjects": [
     "sub-1",
     "sub-2",
     "sub-3",
     "sub-4",
-    "sub-5"
+    "sub-5",
+    "sub-6",
+    "sub-7",
+    "sub-8",
+    "sub-9",
+    "sub-10",
+    "sub-11",
+    "sub-12",
+    "sub-13",
+    "sub-14"
   ],
   "sampling_frequencies_hz": [
     1024.0
@@ -34,9 +43,9 @@
     "O2"
   ],
   "total_class_counts": {
-    "right_tap": 195,
-    "rest": 195,
-    "left_tap": 195
+    "right_tap": 552,
+    "rest": 552,
+    "left_tap": 552
   },
   "recordings": [
     {
@@ -106,6 +115,150 @@
     {
       "dataset_id": "sub-5_run-0",
       "subject": "sub-5",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-6_run-0",
+      "subject": "sub-6",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 677.0,
+      "n_events": 111,
+      "class_counts": {
+        "right_tap": 37,
+        "rest": 37,
+        "left_tap": 37
+      }
+    },
+    {
+      "dataset_id": "sub-7_run-0",
+      "subject": "sub-7",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-8_run-0",
+      "subject": "sub-8",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-9_run-0",
+      "subject": "sub-9",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-10_run-0",
+      "subject": "sub-10",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-11_run-0",
+      "subject": "sub-11",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-12_run-0",
+      "subject": "sub-12",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-13_run-0",
+      "subject": "sub-13",
+      "session": "0",
+      "task": "imagery",
+      "run": "0",
+      "sfreq_hz": 1024.0,
+      "n_channels": 19,
+      "duration_sec": 732.0,
+      "n_events": 120,
+      "class_counts": {
+        "right_tap": 40,
+        "rest": 40,
+        "left_tap": 40
+      }
+    },
+    {
+      "dataset_id": "sub-14_run-0",
+      "subject": "sub-14",
       "session": "0",
       "task": "imagery",
       "run": "0",

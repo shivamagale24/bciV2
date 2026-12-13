@@ -3,7 +3,7 @@ dataset:
   version: "v1.0.2"
   raw_dir: "bci/data/raw"
   cache_dir: "bci/data/cache"
-  max_subjects: 5
+  max_subjects: 14
   # "3class" (left_tap, right_tap, rest) or "2class" (left_tap, right_tap)
   task_mode: "3class"
 

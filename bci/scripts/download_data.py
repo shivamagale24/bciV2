@@ -91,8 +91,11 @@ def download_file_resumable(
     dest_path: Path,
     expected_size: int | None = None,
     timeout: int = 60,
+    max_retries: int = 3,
 ) -> bool:
-    """Download a single file with HTTP Range resume support and skip if already complete."""
+    """Download a single file with HTTP Range resume support, retries, and skip if already complete."""
+    import time
+
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     if dest_path.exists():
         if expected_size is None or dest_path.stat().st_size == expected_size:
@@ -100,34 +103,41 @@ def download_file_resumable(
             return True
 
     part_path = dest_path.with_suffix(dest_path.suffix + ".part")
-    existing_bytes = part_path.stat().st_size if part_path.exists() else 0
-    headers = {}
-    if existing_bytes > 0:
-        headers["Range"] = f"bytes={existing_bytes}-"
 
-    try:
-        with requests.get(url, headers=headers, stream=True, timeout=timeout) as resp:
-            if resp.status_code == 416 and expected_size and existing_bytes >= expected_size:
+    for attempt in range(1, max_retries + 1):
+        existing_bytes = part_path.stat().st_size if part_path.exists() else 0
+        headers = {"Range": f"bytes={existing_bytes}-"} if existing_bytes > 0 else {}
+        try:
+            with requests.get(url, headers=headers, stream=True, timeout=timeout) as resp:
+                if resp.status_code == 416 and expected_size and existing_bytes >= expected_size:
+                    part_path.replace(dest_path)
+                    return True
+                if resp.status_code not in (200, 206):
+                    logger.warning("Failed HTTP %s for %s (attempt %d/%d)", resp.status_code, url, attempt, max_retries)
+                    continue
+
+                mode = "ab" if resp.status_code == 206 and existing_bytes > 0 else "wb"
+                with part_path.open(mode) as fh:
+                    for chunk in resp.iter_content(chunk_size=1024 * 256):
+                        if chunk:
+                            fh.write(chunk)
+
+            if expected_size is None or part_path.stat().st_size == expected_size:
                 part_path.replace(dest_path)
                 return True
-            if resp.status_code not in (200, 206):
-                logger.warning("Failed HTTP %s for %s", resp.status_code, url)
-                return False
+            logger.warning(
+                "Incomplete download for %s (%d/%s bytes, attempt %d/%d)",
+                dest_path.name,
+                part_path.stat().st_size,
+                expected_size,
+                attempt,
+                max_retries,
+            )
+        except requests.RequestException as exc:
+            logger.warning("Download error for %s (attempt %d/%d): %s", url, attempt, max_retries, exc)
+        time.sleep(min(2 * attempt, 6))
 
-            mode = "ab" if resp.status_code == 206 and existing_bytes > 0 else "wb"
-            if mode == "wb" and part_path.exists():
-                existing_bytes = 0
-
-            with part_path.open(mode) as fh:
-                for chunk in resp.iter_content(chunk_size=1024 * 256):
-                    if chunk:
-                        fh.write(chunk)
-
-        part_path.replace(dest_path)
-        return True
-    except requests.RequestException as exc:
-        logger.warning("Download error for %s: %s", url, exc)
-        return False
+    return False
 
 
 def try_nemar_cli(raw_dir: Path, download_all: bool) -> bool:

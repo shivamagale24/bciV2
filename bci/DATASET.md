@@ -22,7 +22,7 @@ All values below were programmatically verified from `bci/data/raw/dataset_descr
 
 - **Format**: BIDS v1.9.0 (`BioSemi .bdf` EEG files)
 - **Subjects in Full Dataset**: 14 (`sub-1` through `sub-14`, healthy naive participants, mean age 26.0)
-- **Subjects Downloaded & Used by Default**: First 5 subjects (`sub-1`, `sub-2`, `sub-3`, `sub-4`, `sub-5`) via `make data` (`bci/scripts/download_data.py --max-subjects 5`; `--all` downloads all 14 subjects).
+- **Subjects Downloaded & Used**: All 14 subjects (`sub-1` through `sub-14`) via `make data` / `bci/scripts/download_data.py --all`.
 - **Sampling Frequency**: `1024.0 Hz` (resampled to `256.0 Hz` during preprocessing)
 - **Channels**: `19` EEG channels (10-20 placement scheme):
   `Fp1, Fp2, F7, F3, Fz, F4, F8, T7, C3, Cz, C4, T8, P7, P3, Pz, P4, P8, O1, O2`
@@ -42,13 +42,22 @@ In `*_events.tsv`, the `trial_type` column stores `left_hand`, `right_hand`, and
 
 *(Note: `README.md` lists trigger codes `right_hand=1, rest=2, left_hand=3`, whereas `events.tsv` stores `right_hand` with `value=3`. Therefore, the loader maps strictly on the `trial_type` string rather than numeric trigger `value`.)*
 
-### Verified Counts Across First 5 Subjects (`sub-1` to `sub-5`)
+### Verified Counts Across All 14 Subjects (`sub-1` to `sub-14`)
 
-| Dataset ID | Duration (s) | `left_tap` | `right_tap` | `rest` | Total Trials |
-|---|---:|---:|---:|---:|---:|
-| `sub-1_run-0` | 732.0 | 40 | 40 | 40 | 120 |
-| `sub-2_run-0` | 641.0 | 35 | 35 | 35 | 105 |
-| `sub-3_run-0` | 732.0 | 40 | 40 | 40 | 120 |
-| `sub-4_run-0` | 732.0 | 40 | 40 | 40 | 120 |
-| `sub-5_run-0` | 732.0 | 40 | 40 | 40 | 120 |
-| **Total (5 subjects)** | **3,569.0** | **195** | **195** | **195** | **585** |
+| Dataset ID | Duration (s) | `left_tap` | `right_tap` | `rest` | Total Trials | Clean Epochs Kept (>150 µV dropped) |
+|---|---:|---:|---:|---:|---:|---:|
+| `sub-1_run-0` | 732.0 | 40 | 40 | 40 | 120 | 78 |
+| `sub-2_run-0` | 641.0 | 35 | 35 | 35 | 105 | 21 |
+| `sub-3_run-0` | 732.0 | 40 | 40 | 40 | 120 | 116 |
+| `sub-4_run-0` | 732.0 | 40 | 40 | 40 | 120 | 57 |
+| `sub-5_run-0` | 732.0 | 40 | 40 | 40 | 120 | 114 |
+| `sub-6_run-0` | 677.0 | 37 | 37 | 37 | 111 | 78 |
+| `sub-7_run-0` | 732.0 | 40 | 40 | 40 | 120 | 119 |
+| `sub-8_run-0` | 732.0 | 40 | 40 | 40 | 120 | 78 |
+| `sub-9_run-0` | 732.0 | 40 | 40 | 40 | 120 | 82 |
+| `sub-10_run-0` | 732.0 | 40 | 40 | 40 | 120 | 114 |
+| `sub-11_run-0` | 732.0 | 40 | 40 | 40 | 120 | 74 |
+| `sub-12_run-0` | 732.0 | 40 | 40 | 40 | 120 | 108 |
+| `sub-13_run-0` | 732.0 | 40 | 40 | 40 | 120 | 113 |
+| `sub-14_run-0` | 732.0 | 40 | 40 | 40 | 120 | 38 |
+| **Total (14 subjects)** | **10,102.0** | **552** | **552** | **552** | **1,656** | **1,190** |

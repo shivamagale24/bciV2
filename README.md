@@ -85,8 +85,8 @@ cp .env.example .env
 
 ### 3. Download Dataset & Train BCI Model
 ```bash
-# Download first 5 subjects of NEMAR nm000141 automatically (use --all for all 14 subjects)
-python bci/scripts/download_data.py --max-subjects 5
+# Download all 14 subjects of NEMAR nm000141 automatically
+python bci/scripts/download_data.py --all
 
 # Train 5 classifiers, evaluate, and save best_model.joblib + plots
 python -m bci.src.train --config bci/configs/default.yaml
@@ -146,15 +146,15 @@ Full specification in [docs/API.md](docs/API.md).
 
 ## Model Results (Real Experimental Runs)
 
-Evaluated on `sub-1` through `sub-5` of NEMAR `nm000141` (`v1.0.2`), 3-class motor execution (`left_tap`, `right_tap`, `rest`; 386 clean epochs after 150 µV peak-to-peak rejection; 171 features; chance accuracy = `0.3333`):
+Evaluated across all 14 subjects (`sub-1` through `sub-14`) of NEMAR `nm000141` (`v1.0.2`), 3-class motor execution (`left_tap`, `right_tap`, `rest`; 1,190 clean epochs after 150 µV peak-to-peak rejection out of 1,656 total trials; 171 features; chance accuracy = `0.3333`):
 
 | Model | Cross-Subject Acc (GroupKFold) | Cross-Subject Macro F1 | Within-Subject Mean Acc (5-Fold) | Within-Subject Mean Macro F1 |
 |---|---:|---:|---:|---:|
-| **RandomForest** *(selected)* | **0.3964** | **0.3967** | 0.4156 (±0.1090) | 0.3510 (±0.1134) |
-| LogisticRegression | 0.3756 | 0.3715 | **0.4325 (±0.0595)** | **0.4157 (±0.0499)** |
-| SVM_RBF | 0.3627 | 0.3568 | 0.4303 (±0.1032) | 0.3292 (±0.0719) |
-| KNN | 0.3446 | 0.3442 | 0.3738 (±0.0807) | 0.3223 (±0.0923) |
-| DecisionTree | 0.3394 | 0.3387 | 0.3761 (±0.0662) | 0.3422 (±0.0707) |
+| **LogisticRegression** *(selected)* | **0.4101** | **0.4099** | **0.4316 (±0.0821)** | **0.4188 (±0.0803)** |
+| RandomForest | 0.4067 | 0.4083 | 0.4245 (±0.1009) | 0.3910 (±0.1091) |
+| SVM_RBF | 0.3916 | 0.3930 | 0.4316 (±0.1066) | 0.3731 (±0.1019) |
+| KNN | 0.3782 | 0.3742 | 0.3831 (±0.0920) | 0.3446 (±0.0968) |
+| DecisionTree | 0.3681 | 0.3685 | 0.3955 (±0.0955) | 0.3796 (±0.0972) |
 
 See [docs/MODEL_REPORT.md](docs/MODEL_REPORT.md) and plots in `bci/reports/`.
 
@@ -185,7 +185,7 @@ See [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) and [docs/CHECKLIST.md](docs/
 
 - **Not a medical device**: This software is strictly an academic research prototype. It provides no medical diagnosis, clinical decision-making, or control of clinical/life-support equipment.
 - **Offline EEG only**: Classifies pre-recorded public BIDS datasets rather than live EEG headset streams.
-- **Modest generalization**: Cross-subject accuracy (`39.64%`) reflects realistic inter-subject EEG variability on 19-channel recordings with statistical/Welch features.
+- **Modest generalization**: Cross-subject accuracy (`41.01%`) reflects realistic inter-subject EEG variability on 19-channel recordings with statistical/Welch features.
 
 ## Project Team & Guide
 

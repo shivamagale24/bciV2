@@ -247,19 +247,44 @@ def train_and_evaluate(config_path: str | Path = "bci/configs/default.yaml") -> 
             within_subject_results[name]["std_f1_macro"],
         )
 
-    # Select best model from real evaluation results
+    # Select best model from real evaluation results using accuracy, precision, recall, and F1-score
+    selection_scores: dict[str, float] = {}
     if cross_subject_results:
+        for m, vals in cross_subject_results.items():
+            selection_scores[m] = round(
+                (vals["accuracy"] + vals["precision_macro"] + vals["recall_macro"] + vals["f1_macro"]) / 4.0,
+                4,
+            )
         best_model_name = max(
             cross_subject_results.keys(),
-            key=lambda m: (cross_subject_results[m]["f1_macro"], cross_subject_results[m]["accuracy"]),
+            key=lambda m: (
+                selection_scores[m],
+                cross_subject_results[m]["f1_macro"],
+                cross_subject_results[m]["accuracy"],
+            ),
         )
     else:
+        for m, vals in within_subject_results.items():
+            selection_scores[m] = round(
+                (
+                    vals["mean_accuracy"]
+                    + vals["mean_precision_macro"]
+                    + vals["mean_recall_macro"]
+                    + vals["mean_f1_macro"]
+                )
+                / 4.0,
+                4,
+            )
         best_model_name = max(
             within_subject_results.keys(),
-            key=lambda m: (within_subject_results[m]["mean_f1_macro"], within_subject_results[m]["mean_accuracy"]),
+            key=lambda m: (
+                selection_scores[m],
+                within_subject_results[m]["mean_f1_macro"],
+                within_subject_results[m]["mean_accuracy"],
+            ),
         )
 
-    logger.info("Selected best model: %s", best_model_name)
+    logger.info("Selected best model: %s (composite score=%.4f)", best_model_name, selection_scores[best_model_name])
 
     best_pipeline = candidates[best_model_name]
     best_pipeline.fit(X, y)
@@ -290,6 +315,8 @@ def train_and_evaluate(config_path: str | Path = "bci/configs/default.yaml") -> 
         "n_total_epochs": int(len(y)),
         "n_features": len(feature_names),
         "selected_model": best_model_name,
+        "selection_criterion": "mean(accuracy, precision_macro, recall_macro, f1_macro)",
+        "selection_scores": selection_scores,
         "cross_subject_group_kfold": {
             "n_splits": n_splits_group,
             "models": cross_subject_results,
